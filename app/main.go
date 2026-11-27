@@ -30,7 +30,9 @@ func main() {
 		return
 	}
 
-	msg := Message{Message_size: 0, Header: Header{correlation_id: 7}}
+	corr_id := int32(binary.BigEndian.Uint32(buf[8:12]))
+
+	msg := Message{Message_size: 0, Header: Header{correlation_id: corr_id}}
 	response := msg.Byte()
 	_, err = conn.Write(response)
 	if err != nil {
